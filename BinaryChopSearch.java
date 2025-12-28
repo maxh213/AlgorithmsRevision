@@ -4,32 +4,23 @@
  * @version 2014.04.18
  */
 public class BinaryChopSearch {
-    private int[] sortedArray;
-    public BinaryChopSearch() {
-       ArrayGenerator arrayGenerator = new ArrayGenerator();
-       sortedArray = arrayGenerator.getSortedArray();
-       int randomSearchValue = arrayGenerator.getSearchValue();
-       System.out.println(arraySearch(sortedArray, randomSearchValue));
-       System.out.println(arraySearch(sortedArray, -500));
-    }
-    
     /**
-     * returns the time taken to complete the search
+     * returns a string describing the number of steps taken to complete the search
      */
-    public String arraySearch(int[] array, int searchItem) {
-        int lowIndex = 0, highIndex = array.length - 1, index, steps = 0;
-        index = (int)((lowIndex + highIndex)/2);
-        while (array[index] != searchItem) {
+    public static String arraySearch(int[] array, int searchItem) {
+        int lowIndex = 0, highIndex = array.length - 1, steps = 0;
+        while (lowIndex <= highIndex) {
             steps++;
-            if (array[index] < searchItem) {
-                lowIndex = index;
-                index = (int)((lowIndex + highIndex)/2);
-            } else if (array[index] > searchItem) {
-                highIndex = index;
-                index = (int)((lowIndex + highIndex)/2);
+            int index = lowIndex + (highIndex - lowIndex) / 2;
+            if (array[index] == searchItem) {
+                return "Binary Chop search on a sorted array took " + steps + " steps. Item found.";
             }
-            if (highIndex == lowIndex) return "Binary Chop search on a sorted array took " + steps + " steps. Item not found.";
+            if (array[index] < searchItem) {
+                lowIndex = index + 1;
+            } else {
+                highIndex = index - 1;
+            }
         }
-        return "Binary Chop search on a sorted array took " + steps + " steps. Item found.";
+        return "Binary Chop search on a sorted array took " + steps + " steps. Item not found.";
     }
 }

@@ -4,17 +4,10 @@
  * @version 2014.04.18
  */
 public class BubbleSort {
-    private int[] unsortedArray;
-    public BubbleSort() {
-       ArrayGenerator arrayGenerator = new ArrayGenerator();
-       unsortedArray = arrayGenerator.getUnsortedArray();
-       System.out.println(arraySort(unsortedArray));
-    }
-    
     /**
-     * returns the time taken to complete the sort
+     * returns a string describing the number of steps taken to complete the sort
      */
-    public String arraySort(int[] array) {
+    public static String arraySort(int[] array) {
         //has to be long instead of an int because bubble sort's that bad sometimes
         long steps = 0;
         for (int last = array.length-1; last > 0; last--) {
