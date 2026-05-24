@@ -17,19 +17,18 @@ public class BinaryChopSearch {
      * returns the time taken to complete the search
      */
     public String arraySearch(int[] array, int searchItem) {
-        int lowIndex = 0, highIndex = array.length - 1, index, steps = 0;
-        index = (int)((lowIndex + highIndex)/2);
-        while (array[index] != searchItem) {
+        int lowIndex = 0, highIndex = array.length - 1, steps = 0;
+        while (lowIndex <= highIndex) {
             steps++;
-            if (array[index] < searchItem) {
-                lowIndex = index;
-                index = (int)((lowIndex + highIndex)/2);
-            } else if (array[index] > searchItem) {
-                highIndex = index;
-                index = (int)((lowIndex + highIndex)/2);
+            int index = (lowIndex + highIndex) / 2;
+            if (array[index] == searchItem) {
+                return "Binary Chop search on a sorted array took " + steps + " steps. Item found.";
+            } else if (array[index] < searchItem) {
+                lowIndex = index + 1;
+            } else {
+                highIndex = index - 1;
             }
-            if (highIndex == lowIndex) return "Binary Chop search on a sorted array took " + steps + " steps. Item not found.";
         }
-        return "Binary Chop search on a sorted array took " + steps + " steps. Item found.";
+        return "Binary Chop search on a sorted array took " + steps + " steps. Item not found.";
     }
 }
